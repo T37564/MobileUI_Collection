@@ -1,0 +1,8 @@
+.hand {
+    scale: 1;
+    transition: scale 0.08s ease-out;
+}
+
+.hand-pop {
+    scale: 1.2;
+}
