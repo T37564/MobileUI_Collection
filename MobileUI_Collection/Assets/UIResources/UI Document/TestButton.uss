@@ -1,8 +1,10 @@
+/* 手の通常状態 */
 .hand {
     scale: 1;
-    transition: scale 0.08s ease-out;
+    transition: scale 0.08s ease-out; /* 押したときの軽い拡大アニメーション */
 }
 
+/* 手を強調表示する */
 .hand-pop {
     scale: 1.2;
 }

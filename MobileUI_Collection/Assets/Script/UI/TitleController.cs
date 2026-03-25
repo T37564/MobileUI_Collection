@@ -14,15 +14,28 @@ public class TitleController : MonoBehaviour
     // 外部に通知するイベント
     public Action OnStartGame = null;
 
-    private VisualElement root = null;
+    // タイトル画面全体
+    private VisualElement titleScreen = null;
 
+    /// <summary>
+    /// UI要素の取得とボタンイベントの登録を行う
+    /// </summary>
     private void Start()
     {
-        // UIDocument取得
-        root = GetComponent<UIDocument>().rootVisualElement;
+        // UIDocumentからVisualElementを取得
+        UIDocument uiDocument = GetComponent<UIDocument>();
+        // nullチェック
+        if (uiDocument == null)
+        {
+            Debug.LogError("UIDocumentが見つかりません");
+            return;
+        }
 
-        // ボタン取得（UXMLの name="StartButton" と一致させる）
-        startButton = root.Q<Button>("StartButton");
+        titleScreen = uiDocument.rootVisualElement;
+
+
+        // 名前でボタンを取得
+        startButton = titleScreen.Q<Button>("StartButton");
 
         // nullチェック
         if (startButton == null)
@@ -34,6 +47,7 @@ public class TitleController : MonoBehaviour
         // クリックイベント登録
         startButton.clicked += OnClickStart;
 
+        // タイトル画面表示
         Show();
     }
 
@@ -42,23 +56,31 @@ public class TitleController : MonoBehaviour
     /// </summary>
     private void OnClickStart()
     {
-        // 効果音
-        GameAudioManager.Instance.PlayPlayerSelectSE();
-
+        // タイトル画面非表示
         Hide();
 
-        // 外部へ通知（GameControllerなどが受け取る）
+        // ゲームスタート処理を外部に通知
         OnStartGame?.Invoke();
     }
 
+    /// <summary>
+    /// タイトル画面表示
+    /// </summary>
     public void Show()
     {
-        root.style.display = DisplayStyle.Flex;
+        // SEを流す
+        GameAudioManager.Instance.PlayTitleSE();
+
+        // 画面表示
+        titleScreen.style.display = DisplayStyle.Flex;
     }
 
+    /// <summary>
+    /// タイトル画面非表示
+    /// </summary>
     public void Hide()
     {
-        root.style.display = DisplayStyle.None;
+        // 画面非表示
+        titleScreen.style.display = DisplayStyle.None;
     }
-
 }

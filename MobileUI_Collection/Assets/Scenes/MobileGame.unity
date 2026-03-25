@@ -256,6 +256,135 @@ MonoBehaviour:
     m_MipBias: 0
     m_VarianceClampScale: 0.9
     m_ContrastAdaptiveSharpening: 0
+--- !u!1 &351561605
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 351561607}
+  - component: {fileID: 351561606}
+  m_Layer: 0
+  m_Name: ButtonUIAudioSouce
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!82 &351561606
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 351561605}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 1
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+--- !u!4 &351561607
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 351561605}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &410087039
 GameObject:
   m_ObjectHideFlags: 0
@@ -388,7 +517,7 @@ GameObject:
   - component: {fileID: 976542366}
   - component: {fileID: 976542365}
   m_Layer: 0
-  m_Name: DirectionSEAudioSouce
+  m_Name: GameAudioSouce
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -535,12 +664,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e88f79249959ae94a8f93059abf8ac83, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  resultSE: {fileID: 1216990975}
-  directionSE: {fileID: 976542365}
+  answerAudioSource: {fileID: 1216990975}
+  gameAudioSource: {fileID: 976542365}
+  buttonUIAudioSource: {fileID: 351561606}
   correctAnswerSound: {fileID: 8300000, guid: 4a22ac9f3782a5141b45000b606fdb0a, type: 3}
   incorrectAnswerSound: {fileID: 8300000, guid: 532ded797a950754f9b54cc39a5626a1, type: 3}
   playerClickSE: {fileID: 8300000, guid: 8bb2188555c9eb143b6fba2d7f24ddac, type: 3}
   enemyHandSE: {fileID: 8300000, guid: e6a149a8b24737345900b1b75394c8eb, type: 3}
+  titleSE: {fileID: 8300000, guid: 492fc9d7c42bac84fb879fee8f30bc29, type: 3}
+  retryGameSE: {fileID: 8300000, guid: be7a42954b677e94a980c07bb78fdf18, type: 3}
 --- !u!4 &1132135920
 Transform:
   m_ObjectHideFlags: 0
@@ -567,7 +699,7 @@ GameObject:
   - component: {fileID: 1216990976}
   - component: {fileID: 1216990975}
   m_Layer: 0
-  m_Name: ResultSEAudioSouce
+  m_Name: AnswerAudioSouce
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -888,6 +1020,7 @@ SceneRoots:
   - {fileID: 1132135920}
   - {fileID: 1216990976}
   - {fileID: 976542366}
+  - {fileID: 351561607}
   - {fileID: 1605737318}
   - {fileID: 1676147949}
   - {fileID: 1922830867}

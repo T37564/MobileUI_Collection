@@ -6,23 +6,31 @@ using UnityEngine;
 public class GameAudioManager : SingletonMonoBehaviour<GameAudioManager>
 {
     [Header("SE再生用のAudioSource")]
-    [SerializeField] private AudioSource resultSE = null;
-    [SerializeField] private AudioSource directionSE = null;
+    [Header("正解＆不正解SE用")]
+    [SerializeField] private AudioSource answerAudioSource = null;
+    [Header("プレイヤーのボタン＆表示音用")]
+    [SerializeField] private AudioSource gameAudioSource = null;
+    [Header("ゲームスタート＆リトライ時のUIボタン用")]
+    [SerializeField] private AudioSource buttonUIAudioSource = null;
 
     [Header("ゲーム結果用SE")]
-    [SerializeField] private AudioClip correctAnswerSound = null;
-    [SerializeField] private AudioClip incorrectAnswerSound = null;
+    [SerializeField] private AudioClip correctAnswerSound = null;// 正解音
+    [SerializeField] private AudioClip incorrectAnswerSound = null;// 不正解音
 
-    [Header("操作・演出用SE")]
-    [SerializeField] private AudioClip playerClickSE = null;
-    [SerializeField] private AudioClip enemyHandSE = null;
+    [Header("クリック・表示音")]
+    [SerializeField] private AudioClip playerClickSE = null;// ボタンクリック音
+    [SerializeField] private AudioClip enemyHandSE = null;// 相手の手表示音
+
+    [Header("スタート・リトライSE")]
+    [SerializeField] private AudioClip titleSE = null;// ボタンクリック音
+    [SerializeField] private AudioClip retryGameSE = null;// 相手の手表示音
 
     /// <summary>
     /// 正解時のSEを再生
     /// </summary>
     public void PlayCorrectAnswerSE()
     {
-        resultSE.PlayOneShot(correctAnswerSound);
+        answerAudioSource.PlayOneShot(correctAnswerSound);
     }
 
     /// <summary>
@@ -30,7 +38,7 @@ public class GameAudioManager : SingletonMonoBehaviour<GameAudioManager>
     /// </summary>
     public void PlayIncorrectAnswerSE()
     {
-        resultSE.PlayOneShot(incorrectAnswerSound);
+        answerAudioSource.PlayOneShot(incorrectAnswerSound);
     }
 
 
@@ -40,7 +48,7 @@ public class GameAudioManager : SingletonMonoBehaviour<GameAudioManager>
     /// </summary>
     public void PlayPlayerSelectSE()
     {
-        directionSE.PlayOneShot(playerClickSE);
+        gameAudioSource.PlayOneShot(playerClickSE);
     }
 
     /// <summary>
@@ -48,6 +56,24 @@ public class GameAudioManager : SingletonMonoBehaviour<GameAudioManager>
     /// </summary>
     public void PlayEnemyRevealSE()
     {
-        directionSE.PlayOneShot(enemyHandSE);
+        gameAudioSource.PlayOneShot(enemyHandSE);
+    }
+
+
+
+    /// <summary>
+    /// ゲーム開始時のSE
+    /// </summary>
+    public void PlayTitleSE()
+    {
+        buttonUIAudioSource.PlayOneShot(titleSE);
+    }
+
+    /// <summary>
+    /// リトライ時のSE
+    /// </summary>
+    public void PlayRetrySE()
+    {
+        buttonUIAudioSource.PlayOneShot(retryGameSE);
     }
 }
